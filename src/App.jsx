@@ -1,17 +1,19 @@
 import React from "react";
+import Header from "./components/Header"; // <-- کامپوننت جدید رو وارد میکنیم
 import CryptoMenu from "./features/CryptoMenu/CryptoMenu";
-import "./App.css"; // فایل استایل اصلی
+import { CssBaseline, Box } from '@mui/material'; // <-- برای استایل بهتر
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Daricx</h1>
-      </header>
+    <Box sx={{ backgroundColor: '#fbfbfd' }}> {/* رنگ پس زمینه کل سایت */}
+      <CssBaseline />
+      <Header />
       <main>
+        {/* کامپوننت CryptoMenu که جدول و بقیه چیزها رو نمایش میده */}
         <CryptoMenu />
       </main>
-    </div>
+    </Box>
   );
 }
 

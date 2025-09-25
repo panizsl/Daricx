@@ -42,7 +42,31 @@ const CryptoMenu = () => {
       window.scrollTo(0, 0);
 
       try {
-        const data = await api.getTopCoins(currentPage, 100);
+        let data = [];
+
+        switch (activeTab) {
+          case TABS.TOP:
+            data = await api.getTopCoins(currentPage, 100);
+            break;
+          case TABS.TRENDING:
+            data = await api.getTrendingCoins();
+            break;
+          case TABS.MOST_VISITED:
+            data = await api.getMostVisitedCoins();
+            break;
+          case TABS.NEW:
+            data = await api.getNewCoins();
+            break;
+          case TABS.GAINERS:
+            data = await api.getGainersCoins();
+            break;
+          case TABS.RWA:
+            data = await api.getRealWorldAssets();
+            break;
+          default:
+            data = [];
+        }
+
         setCoins(data);
       } catch (err) {
         setError("Failed to fetch data. Please try again later.");
@@ -56,7 +80,8 @@ const CryptoMenu = () => {
 
   return (
     <Box maxWidth="1xl" mx="auto" my={6} fontFamily="sans-serif">
-    <TopStats />
+      <TopStats />
+
       {/* تب‌ها */}
       <Tabs
         value={activeTab}

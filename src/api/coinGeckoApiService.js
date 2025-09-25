@@ -11,16 +11,28 @@ const apiFetch = async (endpoint) => {
   }
 };
 
-// **تغییر مهم**: این تابع اکنون شماره صفحه را به عنوان ورودی می‌پذیرد
-export const getTopCoins = (page = 1, perPage = 100) => {
+// دریافت Top Coins با sparkline فعال
+export const getTopCoins = async (page = 1, perPage = 100) => {
   const priceChangePercentage = "1h,24h,7d";
-  return apiFetch(
-    `coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${perPage}&page=${page}&sparkline=false&price_change_percentage=${priceChangePercentage}`
+  const data = await apiFetch(
+    `coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${perPage}&page=${page}&sparkline=true&price_change_percentage=${priceChangePercentage}`
   );
+
+  return data.map((coin) => ({
+    ...coin,
+    sparkline_in_7d: coin.sparkline_in_7d || { price: [] },
+    price_change_percentage_7d_in_currency:
+      coin.price_change_percentage_7d_in_currency ?? 0,
+  }));
 };
 
-// ... بقیه توابع بدون تغییر باقی می‌مانند
 export const getTrendingCoins = async () => {
   const response = await apiFetch("search/trending");
   return response.coins.map((item) => item.item);
 };
+
+// توابع دیگر می‌توانی مشابه بالا اضافه کنی
+export const getMostVisitedCoins = async () => [];
+export const getNewCoins = async () => [];
+export const getGainersCoins = async () => [];
+export const getRealWorldAssets = async () => [];
